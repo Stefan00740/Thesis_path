@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111817">
+  <meta name="description" content="Последний эфир — атмосферная детективная игра. Исследуйте ночную радиостанцию, собирайте улики и раскройте исчезновение журналистки.">
+  <title>Последний эфир — интерактивный детектив</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Последний эфир, место происшествия"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>NOCTURNE<span class="brand-sub">интерактивный детектив</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> РАДИО «МЕРИДИАН» <span class="separator">/</span> 23:54</div>
+    <div class="top-actions"><button id="sound-toggle" class="icon-button" aria-pressed="false" title="Включить атмосферный звук"></button><button id="help-button" class="icon-button" title="Как играть" aria-label="Как играть">?</button></div>
+  </header>
+
+  <div class="app-layout">
+    <main>
+      <section class="case-header">
+        <div><p class="eyebrow"><span class="small-line"></span> ДЕЛО № 014 <span class="muted">/</span> ИСЧЕЗНОВЕНИЕ</p><h1>Последний <em>эфир.</em></h1><p class="subtitle">Она вышла в эфир. И больше её никто не видел.</p></div>
+        <div class="chapter-mark"><span>НОЧЬ<br>ОСТАВЛЯЕТ<br>СЛЕДЫ</span><div class="circle-mark" aria-hidden="true">◉</div></div>
+      </section>
+
+      <nav class="view-nav" aria-label="Разделы расследования">
+        <button data-view="explore" class="active"><span class="nav-icon" data-icon="search"></span>Место происшествия</button>
+        <button data-view="interviews"><span class="nav-icon" data-icon="person"></span>Допросы <span class="nav-count">3</span></button>
+        <button data-view="board"><span class="nav-icon" data-icon="board"></span>Доска улик <span class="nav-count" id="board-count">0</span></button>
+        <button data-view="verdict"><span class="nav-icon" data-icon="fingerprint"></span>Версия</button>
+      </nav>
+
+      <section id="view-explore" class="view-panel" aria-label="Осмотр радиостанции">
+        <div class="room-tabs" id="room-tabs"></div>
+        <div class="scene" id="scene">
+          <img id="scene-image" alt="" fetchpriority="high">
+          <div class="scene-shading" aria-hidden="true"></div><div class="rain" aria-hidden="true"></div>
+          <div class="scene-top"><span class="scene-location"><span class="live-dot"></span><span id="scene-kicker"></span></span><span class="scene-weather">ДОЖДЬ · НОЧЬ</span></div>
+          <div id="hotspots"></div>
+          <div class="scene-frame corner-tl"></div><div class="scene-frame corner-br"></div>
+        </div>
+        <div class="scene-caption"><p class="eyebrow">МЕСТО ПРОИСШЕСТВИЯ</p><h2 id="scene-title"></h2><p id="scene-description"></p></div>
+        <div class="scene-bottom"><span><span class="inline-icon" data-icon="cursor"></span> Нажимайте на метки, чтобы осмотреть предметы</span><button id="highlight-button" class="text-button">Показать улики</button></div>
+        <div class="recent-heading"><h3>На вашем столе</h3><span id="evidence-counter">0 / 9 улик</span></div>
+        <div id="recent-evidence" class="recent-evidence"></div>
+      </section>
+
+      <section id="view-interviews" class="view-panel" hidden aria-label="Допросы подозреваемых"><div class="section-intro"><p class="eyebrow">У КАЖДОГО СВОЯ ЧАСТОТА</p><h2>Трое остались на станции.</h2><p>Выслушайте их. Найденные улики откроют новые вопросы.</p></div><div id="suspect-tabs" class="suspect-tabs"></div><div id="interview-content"></div></section>
+
+      <section id="view-board" class="view-panel" hidden aria-label="Доска улик"><div class="section-intro"><p class="eyebrow">МЕЖДУ СТРОК</p><h2>Случайность или связь?</h2><p>Выберите две улики и сопоставьте факты. Верные связи останутся на доске.</p></div><div class="connection-bar"><div id="pair-selection">Выберите первую улику</div><button id="connect-button" class="primary-button" disabled>Сопоставить</button></div><p id="connection-feedback" class="feedback" aria-live="polite"></p><div id="board-evidence" class="board-grid"></div><div class="deductions-heading"><h3>Установленные связи</h3><span id="links-count">0 / 3</span></div><div id="deductions"></div></section>
+
+      <section id="view-verdict" class="view-panel" hidden aria-label="Финальная версия"><div class="section-intro"><p class="eyebrow">ВРЕМЯ НАЗВАТЬ ИМЯ</p><h2>Что произошло этой ночью?</h2><p>Человек. Способ. Мотив. Хорошая версия объясняет все три.</p></div><div class="verdict-layout"><form id="verdict-form" class="verdict-form"><label for="suspect-select">Кто за этим стоит?</label><select id="suspect-select" name="suspect" required><option value="">Выберите подозреваемого</option></select><label for="method-select">Как это было сделано?</label><select id="method-select" name="method" required><option value="">Выберите способ</option></select><label for="motive-select">Зачем?</label><select id="motive-select" name="motive" required><option value="">Выберите мотив</option></select><button class="primary-button" type="submit">Проверить версию</button><p id="verdict-feedback" class="feedback" aria-live="polite"></p></form><div class="verdict-note"><span class="large-quote">“</span><p>В тишине слышно то,<br>что пытались скрыть<br>за словами.</p><span>ИЗ ЗАПИСНОЙ КНИЖКИ ВЕРЫ</span><div id="verdict-evidence"></div></div></div></section>
+    </main>
+
+    <aside class="case-sidebar" aria-label="Ваше расследование">
+      <div class="sidebar-heading"><span class="eyebrow">ВАШЕ РАССЛЕДОВАНИЕ</span><span class="case-status" id="case-status">ОТКРЫТО</span></div>
+      <article class="missing-card"><div class="tape" aria-hidden="true"></div><p class="paper-kicker">ОСОБОЕ ДЕЛО · 014</p><div class="missing-art" aria-hidden="true"><div class="art-window"></div><div class="silhouette"></div><div class="art-frequency"></div><span>ПОСЛЕДНИЙ<br>ГОЛОС В ЭФИРЕ</span></div><h2>Вера Светлова</h2><p class="missing-role">Журналистка радио «Меридиан»</p><div class="missing-stamp">МЕСТОНАХОЖДЕНИЕ НЕИЗВЕСТНО</div><p class="missing-copy" id="case-intro"></p></article>
+      <div class="progress-section"><div class="progress-label"><span>Материалы дела</span><strong id="progress-text">0 / 9</strong></div><div class="progress-track"><span id="progress-bar"></span></div><div class="mini-stats"><span><strong id="questions-count">0</strong> ответов</span><span><strong id="deductions-count">0</strong> связей</span></div></div>
+      <div class="objective-box"><p class="eyebrow"><span class="tiny-cross">+</span> СЛЕДУЮЩИЙ ШАГ</p><p id="objective-text">Осмотрите студию. Что осталось после последнего эфира?</p></div>
+      <button class="hint-button" id="hint-button"><span data-icon="bulb" class="inline-icon"></span>Нужна зацепка?<span class="hint-dots" id="hint-dots">•••</span></button>
+      <div class="save-status" id="save-status"><span class="live-dot"></span>Прогресс сохраняется на устройстве</div>
+    </aside>
+  </div>
+
+  <footer class="footer"><span>NOCTURNE <span class="muted">/</span> История полностью вымышлена</span><button id="restart-button" class="text-button">Начать заново</button></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><button id="dialog-close" class="dialog-close" aria-label="Закрыть">×</button><div id="dialog-content"></div></dialog>
+  <noscript>Для этой детективной игры нужно включить JavaScript в браузере.</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

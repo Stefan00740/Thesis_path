@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThesisPath · Карта дипломной работы</title>
+
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><h1><span class="brand-mark" aria-hidden="true">Т</span> ThesisPath</h1><div id="who" class="row"></div></header>
+<aside id="update-banner" class="update-banner" role="status" hidden><span>Есть изменения от других участников.</span><button class="ghost" onclick="applyUpdates(true)">Обновить данные</button></aside>
+<main id="app"></main><div id="toast" role="status"></div><div id="notif" class="card notif" style="display:none"></div>
+
+<dialog id="pdf-dialog"><button class="ghost" onclick="closePreview()">Закрыть PDF</button><iframe id="pdf-frame" title="Просмотр PDF" sandbox="allow-scripts allow-same-origin"></iframe></dialog>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
